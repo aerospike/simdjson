@@ -18,13 +18,18 @@ jobs:
     name: windows-vs18
     runs-on: windows-2025-vs2026
     steps:
-    - uses: actions/checkout@v6
-    - uses: actions/cache@v5
+    - name: Harden the runner (Audit all outbound calls)
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      with:
+        egress-policy: audit
+
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+    - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: dependencies/.cache
         key: ${{ hashFiles('dependencies/CMakeLists.txt') }}
     - name: 'Run CMake with VS18'
-      uses: lukka/run-cmake@v3
+      uses: lukka/run-cmake@7ba4481660f0f04c86cfa5f1f24b90effc97bde1 # v3.4
       with:
         cmakeListsOrSettingsJson: CMakeListsTxtAdvanced
         cmakeListsTxtPath: '${{ github.workspace }}/CMakeLists.txt'
