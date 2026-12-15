@@ -24,8 +24,13 @@ jobs:
            - {arch: ARM64}
            - {arch: ARM64EC}
      steps:
+       - name: Harden the runner (Audit all outbound calls)
+         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+
        - name: checkout
-         uses: actions/checkout@v6
+         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
        - name: Use cmake
          run: |
            cmake -G "Visual Studio 18 2026" -A ${{ matrix.arch }} -DCMAKE_SYSTEM_VERSION="10.0.22621.0" -DCMAKE_CROSSCOMPILING=1 -DSIMDJSON_DEVELOPER_MODE=ON -D SIMDJSON_GOOGLE_BENCHMARKS=OFF -DSIMDJSON_EXCEPTIONS=OFF -B build  &&

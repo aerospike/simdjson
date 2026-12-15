@@ -1,5 +1,5 @@
 # Stage 1. Check out LLVM source code and run the build.
-FROM debian:12 AS builder
+FROM debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75 AS builder
 # First, Update the apt's source list and include the sources of the packages.
 RUN grep deb /etc/apt/sources.list | \
     sed 's/^deb/deb-src /g' >> /etc/apt/sources.list
@@ -24,7 +24,7 @@ RUN cmake --install /tmp/clang-source/build-llvm --prefix /tmp/clang-install
 
 
 # Stage 2. Produce a minimal release image with build results.
-FROM debian:12
+FROM debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
 ARG USER_NAME
 ARG USER_ID
 ARG GROUP_ID
